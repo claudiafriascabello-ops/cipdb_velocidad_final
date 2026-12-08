@@ -1,0 +1,37 @@
+---
+title: "entrega_final.Rmd"
+author: "Claudia Frías Cabello"
+date: "2026-12-08"
+output: 
+  github_document:
+    html_preview: FALSE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
+
+Simulacro final completado sin errores.
+
+```{r librerias, include = FALSE}
+
+library(ggplot2)
+library(dplyr)
+
+```
+
+```{r resumen, include=TRUE}
+
+summary(iris)
+
+```
+```{r dispersión, include=TRUE}
+
+iris |> 
+  ggplot(aes(x = Petal.Length, y = Petal.Width))+
+  geom_jitter(width = 0.4)+
+  geom_smooth(method = lm, se = F, colour = "blue")+
+  labs(title = "Diagrama de dispersión con línea de tendencia")
+
+```
+
